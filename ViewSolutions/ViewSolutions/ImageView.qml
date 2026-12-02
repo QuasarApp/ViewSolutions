@@ -26,6 +26,8 @@ AbstractButton {
     property color textColor: Material.foreground
     property alias textVisible: content.visible
     property color backgroundColor: Material.background
+    property bool backgroundAtoColor: true
+
     property color selectedColor: Material.accent
     property color hoverColor: Material.accent
     property alias contentData: content.contentItem
@@ -34,6 +36,8 @@ AbstractButton {
 
     Connections {
         target: sourceImg
+
+        enabled: root.backgroundAtoColor
 
         function onStatusChanged(status) {
             if (status === Image.Ready) {
