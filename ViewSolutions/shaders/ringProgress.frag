@@ -22,11 +22,14 @@ layout(std140, binding = 0) uniform buf {
     float width;
     float height;
 };
+layout(binding = 1) uniform sampler2D source;
 
 const float PI = 3.14159265359;
 
 void main() {
     vec2 size = vec2(width, height);
+    vec4 tex = texture(source, qt_TexCoord0);
+
     float minDim = min(size.x, size.y);
 
     vec2 p = (qt_TexCoord0 - vec2(0.5)) * size / minDim;
@@ -74,7 +77,7 @@ void main() {
     vec4 cBg = backgroundColor * alphaBg;
     vec4 cFg = color * alphaFg;
 
-    vec4 finalColor = cFg + cBg * (1.0 - cFg.a);
+    vec4 finalColor = mix(cFg + cBg * (1.0 - cFg.a), tex, min (tex.a * 1000, 1.0));
 
     fragColor = finalColor * qt_Opacity;
 }

@@ -7,7 +7,7 @@
 
 pragma ComponentBehavior: Bound
 import QtQuick
-
+import ViewSolutions
 
 Item {
     id: root
