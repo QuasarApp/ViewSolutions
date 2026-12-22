@@ -1,5 +1,5 @@
 //#
-//# Copyright (C) 2020-2026 QuasarApp.
+//# Copyright (C) 2020-2027 QuasarApp.
 //# Distributed under the GPLv3 software license, see the accompanying
 //# Everyone is permitted to copy and distribute verbatim copies
 //# of this license document, but changing it is not allowed.
@@ -15,7 +15,7 @@
 namespace ViewSolutions {
 
 /**
- * @brief The __PrvateBaseListModel class is the private QObject base class
+ * @brief The __PrivateBaseListModel class is the private QObject base class
  * of the @a BaseListModel template.
  *
  * This class is not intended to be used directly. It exists only to make
