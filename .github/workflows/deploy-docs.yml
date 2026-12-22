@@ -56,10 +56,36 @@ jobs:
           # source of truth for the site home page.
           cp README.md docs/index.md
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          # A clean, managed interpreter on purpose: the ubuntu-latest
+          # image preinstalls MkDocs/Material/Pygments into the system
+          # site-packages, and its outdated Pygments 2.19.x breaks the
+          # strict build with pymdown-extensions 14.x, which requires
+          # Pygments >= 2.20 at runtime (issue #28).
+          python-version: '3.12'
+
       - name: Install MkDocs and the Material theme
         run: |
           python -m pip install --upgrade pip
-          pip install mkdocs==1.6.1 mkdocs-material==9.7.7 pygments>=2.20
+          # Every specifier is quoted on purpose: bash consumes an
+          # unquoted ">=2.20" as an output redirection into a file named
+          # "=2.20", so pip never saw the constraint and silently kept
+          # the outdated preinstalled Pygments (issue #28).
+          # pymdown-extensions is pinned too - it is an unpinned
+          # transitive dependency of mkdocs-material whose 14.x line
+          # raised the runtime Pygments requirement and broke the build
+          # whenever it was resolved fresh (issue #28).
+          # These four versions are verified together with a green
+          # `mkdocs build --strict` run.
+          python -m pip install \
+            "mkdocs==1.6.1" \
+            "mkdocs-material==9.7.7" \
+            "pymdown-extensions==14.0.1" \
+            "pygments==2.21.1"
+          python -m pip check
+          python -c "import pygments, pymdownx, mkdocs; print('pygments', pygments.__version__); print('pymdownx', pymdownx.__version__); print('mkdocs', mkdocs.__version__)"
 
       - name: Build the documentation site
         run: |
