@@ -558,10 +558,10 @@
 <span class="nx">ImageView</span> <span class="p">{</span>
 
     <span class="k">anchors.fill:</span> <span class="nx">parent</span>
-    <span class="k">source:</span>  <span class="s2">&quot;qrc:/img/images/example.png&quot;</span>
-    <span class="k">text:</span> <span class="s2">&quot;example&quot;</span>
+    <span class="k">source:</span>  <span class="s2">"qrc:/img/images/example.png"</span>
+    <span class="k">text:</span> <span class="s2">"example"</span>
     <span class="k">anchors.margins:</span> <span class="mi">100</span>
-    <span class="k">borderColor:</span> <span class="s2">&quot;red&quot;</span>
+    <span class="k">borderColor:</span> <span class="s2">"red"</span>
 <span class="p">}</span>
 </code></pre></div>
 <h4 id="viewportpage">ViewPortPage<a class="headerlink" href="#viewportpage" title="Permanent link">&para;</a></h4>
@@ -579,8 +579,8 @@
             <span class="k">scrollPos:</span> <span class="nx">viewPort</span><span class="p">.</span><span class="nx">globalPos</span> <span class="c1">// due to qml limitations, this field will have to be tied to updating the location of the scroll</span>
             <span class="k">source:</span>  <span class="nx">modelData</span>
             <span class="k">viewground:</span> <span class="nx">root</span> <span class="c1">// this is plane to display the main background</span>
-            <span class="k">title:</span> <span class="s2">&quot;Test ViewPortPage&quot;</span>
-            <span class="k">text:</span> <span class="s2">&quot;Test ViewPortPage. General text and &lt;i&gt;html code&lt;/i&gt;&quot;</span>
+            <span class="k">title:</span> <span class="s2">"Test ViewPortPage"</span>
+            <span class="k">text:</span> <span class="s2">"Test ViewPortPage. General text and &lt;i&gt;html code&lt;/i&gt;"</span>
         <span class="p">}</span>
     <span class="p">}</span>
 
@@ -592,8 +592,8 @@
 
 
     <span class="k">model:</span> <span class="p">[</span>
-        <span class="s2">&quot;qrc:/img/res/LOGO.png&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;qrc:/img/res/LOGO-GREAN.png&quot;</span><span class="p">,</span>
+        <span class="s2">"qrc:/img/res/LOGO.png"</span><span class="p">,</span>
+        <span class="s2">"qrc:/img/res/LOGO-GREAN.png"</span><span class="p">,</span>
     <span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -628,7 +628,7 @@
 <span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">     </span><span class="n">QmlNotificationService</span><span class="o">::</span><span class="n">init</span><span class="p">();</span>
 <span class="w">     </span><span class="k">auto</span><span class="w"> </span><span class="n">service</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QmlNotificationService</span><span class="o">::</span><span class="n">NotificationService</span><span class="o">::</span><span class="n">getService</span><span class="p">();</span>
-<span class="w">     </span><span class="n">service</span><span class="o">-&gt;</span><span class="n">setNotify</span><span class="p">(</span><span class="s">&quot;title&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;text&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;UrlOfImage&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">NotificationData</span><span class="o">::</span><span class="n">Normal</span><span class="p">);</span>
+<span class="w">     </span><span class="n">service</span><span class="o">-&gt;</span><span class="n">setNotify</span><span class="p">(</span><span class="s">"title"</span><span class="p">,</span><span class="w"> </span><span class="s">"text"</span><span class="p">,</span><span class="w"> </span><span class="s">"UrlOfImage"</span><span class="p">,</span><span class="w"> </span><span class="n">NotificationData</span><span class="o">::</span><span class="n">Normal</span><span class="p">);</span>
 <span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 <h4 id="qml">QML<a class="headerlink" href="#qml" title="Permanent link">&para;</a></h4>
@@ -650,7 +650,7 @@
 <span class="w">                            </span><span class="c1">// your action here.</span>
 <span class="w">     </span><span class="p">};</span>
 
-<span class="w">     </span><span class="n">service</span><span class="o">-&gt;</span><span class="n">setQuestion</span><span class="p">(</span><span class="n">listener</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;title&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;some text&quot;</span><span class="p">);</span>
+<span class="w">     </span><span class="n">service</span><span class="o">-&gt;</span><span class="n">setQuestion</span><span class="p">(</span><span class="n">listener</span><span class="p">,</span><span class="w"> </span><span class="s">"title"</span><span class="p">,</span><span class="w"> </span><span class="s">"some text"</span><span class="p">);</span>
 
 
 <span class="w"> </span><span class="p">}</span>
@@ -664,8 +664,8 @@
 
  <span class="nx">Item</span> <span class="p">{</span>
 
-     <span class="nx">notificationService</span><span class="p">.</span><span class="nx">setQuestion</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="s2">&quot;onQuestionCompleted&quot;</span><span class="p">,</span> <span class="nx">qsTr</span><span class="p">(</span><span class="s2">&quot;Remove %0 user&quot;</span><span class="p">).</span><span class="nx">arg</span><span class="p">(</span><span class="nx">userModel</span><span class="p">.</span><span class="nx">userId</span><span class="p">),</span>
-                                <span class="nx">qsTr</span><span class="p">(</span><span class="s2">&quot;All saved data and records will be delete, Do you want continuee?&quot;</span><span class="p">));</span>
+     <span class="nx">notificationService</span><span class="p">.</span><span class="nx">setQuestion</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="s2">"onQuestionCompleted"</span><span class="p">,</span> <span class="nx">qsTr</span><span class="p">(</span><span class="s2">"Remove %0 user"</span><span class="p">).</span><span class="nx">arg</span><span class="p">(</span><span class="nx">userModel</span><span class="p">.</span><span class="nx">userId</span><span class="p">),</span>
+                                <span class="nx">qsTr</span><span class="p">(</span><span class="s2">"All saved data and records will be delete, Do you want continuee?"</span><span class="p">));</span>
 
      <span class="kd">function</span> <span class="nx">onQuestionCompleted</span><span class="p">(</span><span class="nx">accepted</span><span class="p">)</span> <span class="p">{</span>
         <span class="c1">// your action here.   </span>
@@ -674,8 +674,8 @@
 </code></pre></div>
 <h3 id="include-translations">Include translations<a class="headerlink" href="#include-translations" title="Permanent link">&para;</a></h3>
 <p>For include translations into your projects you need to use the QuasarAppUtils::Locales class. See oficiald <a href="https://quasarapp.ddns.net:3031/docs/QuasarApp/QuasarAppLib/latest/classQuasarAppUtils_1_1Locales.html">documentation</a></p>
-<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="p">(</span><span class="o">!</span><span class="n">QuasarAppUtils</span><span class="o">::</span><span class="n">Locales</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">locale</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;:/qmlNotify_languages/&quot;</span><span class="p">}))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">QuasarAppUtils</span><span class="o">::</span><span class="n">Params</span><span class="o">::</span><span class="n">log</span><span class="p">(</span><span class="s">&quot;Error load language : &quot;</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">QuasarAppUtils</span><span class="o">::</span><span class="n">Error</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="p">(</span><span class="o">!</span><span class="n">QuasarAppUtils</span><span class="o">::</span><span class="n">Locales</span><span class="o">::</span><span class="n">init</span><span class="p">(</span><span class="n">locale</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s">":/qmlNotify_languages/"</span><span class="p">}))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">QuasarAppUtils</span><span class="o">::</span><span class="n">Params</span><span class="o">::</span><span class="n">log</span><span class="p">(</span><span class="s">"Error load language : "</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">QuasarAppUtils</span><span class="o">::</span><span class="n">Error</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Or you can manually load needed qm file.
