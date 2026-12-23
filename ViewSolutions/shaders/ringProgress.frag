@@ -77,7 +77,7 @@ void main() {
     vec4 cBg = backgroundColor * alphaBg;
     vec4 cFg = color * alphaFg;
 
-    vec4 finalColor = mix(cFg + cBg * (1.0 - cFg.a), tex, min (tex.a * 1000, 1.0));
+    vec4 finalColor = mix(cFg + cBg * (1.0 - cFg.a), tex, tex.a);
 
     fragColor = finalColor * qt_Opacity;
 }
